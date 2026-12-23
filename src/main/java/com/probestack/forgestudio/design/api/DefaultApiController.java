@@ -67,4 +67,17 @@ public class DefaultApiController implements DefaultApi {
             throw e;
         }
     }
+
+    @Override()
+    public ResponseEntity<Void> getOrders() {
+        log.info("Processing getOrders request");
+        try {
+            var response = defaultService.getOrders();
+            log.info("getOrders completed successfully");
+            return response;
+        } catch (Exception e) {
+            log.error("Failed to process getOrders: {}", e.getMessage(), e);
+            throw e;
+        }
+    }
 }
