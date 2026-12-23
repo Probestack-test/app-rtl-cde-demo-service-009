@@ -88,4 +88,26 @@ public interface DefaultApi {
     ) {
                         return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
                                     }
+
+    /**
+     * GET /users
+     *
+     * @return Users fetch successfully (status code 200)
+     */
+    @Operation(
+        operationId = "getUsers",
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Users fetch successfully")
+        }
+    )
+    @RequestMapping(
+        method = RequestMethod.GET,
+        value = "/users"
+    )
+    
+    default ResponseEntity<Void> getUsers(
+        
+    ) {
+                        return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
+                                    }
 }

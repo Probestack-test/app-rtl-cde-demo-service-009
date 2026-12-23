@@ -35,6 +35,16 @@
         },
         "operationId": "getProducts"
       }
+    },
+    "/users": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Users fetch successfully"
+          }
+        },
+        "operationId": "getUsers"
+      }
     }
   },
   "servers": [
