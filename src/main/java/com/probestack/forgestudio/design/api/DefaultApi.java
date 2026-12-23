@@ -66,4 +66,26 @@ public interface DefaultApi {
                 return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
                                                             }
 
+
+    /**
+     * GET /products
+     *
+     * @return Products fetch successfully (status code 200)
+     */
+    @Operation(
+        operationId = "getProducts",
+        responses = {
+            @ApiResponse(responseCode = "200", description = "Products fetch successfully")
+        }
+    )
+    @RequestMapping(
+        method = RequestMethod.GET,
+        value = "/products"
+    )
+    
+    default ResponseEntity<Void> getProducts(
+        
+    ) {
+                        return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
+                                    }
 }

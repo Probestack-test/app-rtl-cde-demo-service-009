@@ -1,23 +1,45 @@
-openapi: 3.0.3
-info:
-  title: Demo Service 009
-  version: 1.0.0
-servers:
-- url: /demo9
-paths:
-  /items:
-    get:
-      operationId: listItems
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                items:
-                  type: string
-                type: array
-          description: Items retrieved
-      summary: List items
-      x-accepts: application/json
-components:
-  schemas: {}
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Demo Service 009",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/items": {
+      "get": {
+        "summary": "List items",
+        "operationId": "listItems",
+        "responses": {
+          "200": {
+            "description": "Items retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Products fetch successfully"
+          }
+        },
+        "operationId": "getProducts"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/demo9"
+    }
+  ]
+}
